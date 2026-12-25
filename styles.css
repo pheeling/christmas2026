@@ -1,0 +1,398 @@
+:root {
+  --sky-top: #0d1b3e;
+  --sky-mid: #1c3d72;
+  --sky-horizon: #3f78b4;
+  --festive-red: #d62828;
+  --festive-red-dark: #b31d1d;
+  --festive-gold: #d9a036;
+  --festive-gold-bright: #f6c95e;
+  --cream-card: #fffdf7;
+  --ink-dark: #1d2b44;
+  --ink-soft: #4b5c78;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(114, 174, 240, 0.22) 0%, transparent 55%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-horizon) 100%);
+  color: #ffffff;
+}
+
+#scene-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* HUD */
+.hud-top {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 18px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 20px rgba(8, 17, 42, 0.28);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.title-pill {
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 9px 18px;
+}
+
+.icon-star {
+  width: 22px;
+  height: 22px;
+  fill: var(--festive-gold-bright);
+  filter: drop-shadow(0 0 6px rgba(246, 201, 94, 0.7));
+  flex-shrink: 0;
+}
+
+.btn-pill {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: rgba(214, 40, 40, 0.88);
+  border-color: rgba(255, 255, 255, 0.85);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(226, 48, 48, 0.96);
+  box-shadow: 0 10px 24px rgba(8, 17, 42, 0.36);
+}
+
+.btn-pill:active {
+  transform: scale(0.96);
+}
+
+.btn-pill.is-playing {
+  background: rgba(31, 143, 86, 0.92);
+}
+
+.btn-pill.is-playing:hover {
+  background: rgba(36, 160, 97, 0.98);
+}
+
+.icon-music {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hint-pill {
+  pointer-events: none;
+  font-size: 0.92rem;
+  padding: 8px 18px;
+  background: rgba(13, 27, 62, 0.56);
+  border-color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Invitation Card Modal */
+.card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 19, 46, 0.58);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.card-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card-overlay.hidden {
+  visibility: hidden;
+}
+
+.invitation-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--cream-card);
+  color: var(--ink-dark);
+  border-radius: 28px;
+  padding: 38px 28px 30px;
+  border: 4px solid var(--festive-red);
+  box-shadow:
+    0 0 0 4px var(--festive-gold),
+    0 24px 60px rgba(6, 13, 33, 0.55);
+  text-align: center;
+  transform: scale(0.78) translateY(28px);
+  opacity: 0;
+  transition:
+    transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.28s ease;
+}
+
+.card-overlay.visible .invitation-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.card-badge {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--festive-gold-bright), var(--festive-gold));
+  border: 3px solid var(--cream-card);
+  box-shadow: 0 6px 16px rgba(179, 118, 22, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-badge svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffffff;
+}
+
+.close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(29, 43, 68, 0.08);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.close-x:hover {
+  background: rgba(214, 40, 40, 0.14);
+  color: var(--festive-red);
+  transform: scale(1.08);
+}
+
+.close-x svg {
+  width: 18px;
+  height: 18px;
+}
+
+.corner-sparkle {
+  position: absolute;
+  font-size: 1rem;
+  color: var(--festive-gold);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.corner-tl { top: 14px; left: 18px; }
+.corner-tr { top: 14px; right: 54px; }
+.corner-bl { bottom: 14px; left: 18px; }
+.corner-br { bottom: 14px; right: 18px; }
+
+.card-inner {
+  border: 2px dashed rgba(217, 160, 54, 0.48);
+  border-radius: 18px;
+  padding: 22px 18px 20px;
+}
+
+.card-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--festive-red);
+}
+
+.card-heading {
+  margin: 0;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 2.15rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.card-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto 16px;
+  max-width: 180px;
+}
+
+.card-divider span {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--festive-gold), transparent);
+}
+
+.card-divider i {
+  font-style: normal;
+  color: var(--festive-gold);
+  font-size: 0.95rem;
+}
+
+.card-body {
+  margin: 0 0 14px;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--ink-dark);
+}
+
+.card-body strong {
+  color: var(--festive-red-dark);
+}
+
+.card-note {
+  display: inline-block;
+  margin: 0 auto 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(217, 160, 54, 0.16);
+  border: 1.5px solid rgba(217, 160, 54, 0.55);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #8f6011;
+}
+
+.card-signature {
+  margin: 0 0 20px;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--festive-red);
+}
+
+.card-action-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(180deg, #e53434 0%, var(--festive-red-dark) 100%);
+  box-shadow: 0 6px 16px rgba(179, 29, 29, 0.35);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.card-action-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(179, 29, 29, 0.42);
+}
+
+.card-action-btn:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 520px) {
+  .hud-top {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .title-pill {
+    font-size: 1rem;
+    padding: 8px 14px;
+  }
+
+  .btn-pill {
+    font-size: 0.88rem;
+    padding: 8px 14px;
+  }
+
+  .hint-pill {
+    font-size: 0.83rem;
+    padding: 7px 14px;
+  }
+
+  .invitation-card {
+    padding: 34px 18px 24px;
+    border-radius: 24px;
+  }
+
+  .card-heading {
+    font-size: 1.85rem;
+  }
+
+  .card-body {
+    font-size: 1.03rem;
+  }
+}

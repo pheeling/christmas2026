@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scene-container" aria-label="Interactive 3D Christmas tree and present"></div>
+
+  <header class="hud-top">
+    <div class="pill title-pill" aria-label="Merry Christmas">
+      <svg class="icon-star" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.2l2.75 5.58 6.16.9-4.46 4.35 1.05 6.13L12 16.26l-5.5 2.9 1.05-6.13L3.09 8.68l6.16-.9L12 2.2z" />
+      </svg>
+      <span>Merry Christmas</span>
+    </div>
+
+    <button id="music-toggle" class="pill btn-pill" type="button" aria-pressed="false" aria-label="Toggle Christmas jingle">
+      <svg class="icon-music" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="6" cy="18" r="3" fill="currentColor" />
+        <circle cx="17" cy="16" r="3" fill="currentColor" />
+      </svg>
+      <span id="music-label">Play Jingle</span>
+    </button>
+  </header>
+
+  <div class="hud-bottom">
+    <div id="hint-pill" class="pill hint-pill">
+      Drag to spin the tree • Tap the red present to open
+    </div>
+  </div>
+
+  <div id="card-overlay" class="card-overlay hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="card-heading">
+    <div class="invitation-card">
+      <button id="close-card" class="close-x" type="button" aria-label="Close invitation card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="card-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.4l2.5 5.1 5.6.82-4.05 3.95.95 5.58L12 15.2l-5 2.65.95-5.58L3.9 8.32l5.6-.82L12 2.4z" />
+        </svg>
+      </div>
+
+      <span class="corner-sparkle corner-tl" aria-hidden="true">✦</span>
+      <span class="corner-sparkle corner-tr" aria-hidden="true">✦</span>
+      <span class="corner-sparkle corner-bl" aria-hidden="true">✦</span>
+      <span class="corner-sparkle corner-br" aria-hidden="true">✦</span>
+
+      <div class="card-inner">
+        <p class="card-eyebrow">A Little Christmas Surprise</p>
+        <h1 id="card-heading" class="card-heading">You're Invited!</h1>
+        <div class="card-divider" aria-hidden="true">
+          <span></span>
+          <i>★</i>
+          <span></span>
+        </div>
+        <p class="card-body">
+          I'd love to invite you to a special evening with me, <strong>Philipp</strong>.
+        </p>
+        <p class="card-note">Details will follow.</p>
+        <p class="card-signature">— Philipp</p>
+        <button id="close-card-btn" class="card-action-btn" type="button">Back to the Tree</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
